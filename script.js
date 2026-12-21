@@ -53,12 +53,12 @@
 
   /* Skill data is limited to the categories and tools supplied in the resume. */
   const skills = {
-    programming:['Programming','Java','C++'],
-    crypto:['Cryptography','Encryption & Decryption','AES','DES','LFSR'],
-    security:['Security concepts','Information Security','Data Confidentiality','Data Integrity','Access Control'],
-    tools:['Tools and systems','Git/GitHub','Microsoft Excel','Windows','macOS'],
-    professional:['Professional skills','Problem Solving','Leadership','Compliance','Documentation'],
-    languages:['Languages','English','Arabic']
+    programming:['Programming & Web Development','Python','Java','C++','HTML','CSS'],
+    crypto:['Cybersecurity','Cryptography','Network Security Fundamentals','Phishing Detection','Security Principles'],
+    security:['Operating Systems','Linux','Windows','macOS'],
+    tools:['Technical Tools','Git','GitHub','Visual Studio Code','Microsoft Office','Excel'],
+    professional:['Professional Skills','Problem-Solving','Analytical Thinking','Leadership','Teamwork','Compliance','Technical Documentation'],
+    languages:['Computer Science','Data Structures','Algorithms','Object-Oriented Programming']
   };
   const title = document.getElementById('skill-title'), list = document.getElementById('skill-items');
   document.querySelectorAll('.skill-node').forEach(button => button.addEventListener('click', () => {
@@ -207,4 +207,21 @@
   reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();scenes.forEach(s=>draw(s,0));}else start();});
   document.querySelectorAll('.skill-node').forEach(button=>button.addEventListener('click',()=>{if(reduced.matches){const s=scenes.find(v=>v.type==='constellation');if(s)draw(s,0);}}));
   start();
+})();
+
+
+// The HTML's bandit-level value is the single source of truth for the milestones.
+(() => {
+  const level = Number(document.getElementById('bandit-level')?.textContent);
+  const trail = document.getElementById('bandit-trail');
+  if (!trail || !Number.isInteger(level) || level < 0) return;
+  const milestones = [0];
+  for (let i = 5; i <= level; i += 5) milestones.push(i);
+  if (milestones.at(-1) !== level) milestones.push(level);
+  trail.replaceChildren(...milestones.map(value => {
+    const element = document.createElement('span');
+    element.textContent = value;
+    if (value === level) element.classList.add('current-level');
+    return element;
+  }));
 })();

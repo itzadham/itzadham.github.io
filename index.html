@@ -17,7 +17,7 @@
       <a class="brand" href="#home" aria-label="Adham Mousa home">am<span>.</span></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
+        <a href="#about">About</a><a href="#projects">Work</a><a href="#labs">Labs</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
       </nav>
       <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
@@ -102,30 +102,65 @@
         </div>
       </div>
     </section>
+    <!-- Cybersecurity learning: a verified practice milestone, not a certificate. -->
+    <section id="labs" class="scene lab-section dark" aria-labelledby="labs-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="section-label">HANDS-ON CYBERSECURITY LEARNING</p>
+          <h2 id="labs-title">Learning by<br><em>doing.</em></h2>
+          <p>Building practical Linux and cybersecurity foundations through guided challenges.</p>
+        </div>
+        <article class="lab-spread reveal">
+          <div class="lab-terminal" aria-label="OverTheWire Bandit progress illustration">
+            <canvas class="art-canvas" data-art="network" aria-hidden="true"></canvas>
+            <div class="terminal-window">
+              <div class="terminal-header"><span><i></i><i></i><i></i></span><span>OVERTHEWIRE / BANDIT</span></div>
+              <div class="terminal-content">
+                <div class="terminal-prompt"><span>&gt;</span> Learning log</div>
+                <div class="terminal-output">Highest level reached</div>
+                <!-- Edit the number below when you unlock the next Bandit level. -->
+                <div class="level-number"><span>LEVEL</span> <strong id="bandit-level">21</strong><span class="level-cursor" aria-hidden="true"></span></div>
+                <div class="terminal-output">STATUS: IN PROGRESS</div>
+                <div id="bandit-trail" class="bandit-trail" aria-label="Milestones from level zero to current level"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>21</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-description">
+            <p class="section-label">OVERTHEWIRE WARGAMES / BANDIT</p>
+            <h3>Linux security challenges.</h3>
+            <p>I'm working through OverTheWire Bandit to strengthen my practical knowledge of Linux and command-line problem solving. The challenges encourage hands-on exploration of how systems, permissions and network communication work.</p>
+            <div class="lab-tags"><span>Linux CLI</span><span>SSH</span><span>File permissions</span><span>Text processing</span><span>Networking</span></div>
+            <a class="button lime" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">About Bandit <span aria-hidden="true">↗</span></a>
+            <p class="lab-note">Independent learning in progress. Challenge credentials and solutions are not published.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Scene 4: real resume metrics animate once when revealed. -->
     <section id="experience" class="scene light experience" aria-labelledby="experience-title">
       <div class="wrap">
         <div class="section-heading reveal"><p class="section-label">PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">The work<br><em>behind the skills.</em></h2></div>
         <article class="experience-spread reveal">
           <div class="experience-copy">
-            <p class="section-label">FEB 2025 — SEP 2026</p><h3>Dolphin Property Management</h3><p class="project-role">Compliance Specialist</p>
-            <ul><li>Managed applicant files while maintaining data integrity, confidentiality and regulatory compliance.</li><li>Reviewed income verification, identification, eligibility records and certification documents.</li><li>Supported leasing and certification operations across two residential properties.</li><li>Coordinated appointments, collected documents, checked records for inconsistencies and conducted quality-control reviews.</li></ul>
-          </div>
-          <div class="metrics">
-            <div class="metric"><p><span data-count="50">50</span>+</p><div class="meter"><i></i></div><span>Applicant files managed weekly</span></div>
-            <div class="metric"><p><span data-count="200">200</span>+</p><div class="meter"><i></i></div><span>Documents reviewed monthly</span></div>
-            <div class="metric"><p><span data-count="100">100</span>+</p><div class="meter"><i></i></div><span>Digital applicant records maintained</span></div>
-          </div>
-        </article>
-        <article class="experience-spread reverse reveal">
-          <div class="experience-copy">
-            <p class="section-label">NOV 2023 — JAN 2025</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
+            <p class="section-label">FEB 2025 — PRESENT</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
             <ul><li>Led a team across simultaneous monthly events and managed client accounts and inquiries.</li><li>Oversaw proposals, invoices, follow-ups and event coordination.</li><li>Supported website SEO, social media, content strategy and digital lead generation.</li><li>Coordinated staff scheduling, client service and event execution.</li></ul>
           </div>
           <div class="metrics">
             <div class="metric"><p><span data-count="9">9</span></p><div class="meter"><i></i></div><span>Team members led</span></div>
             <div class="metric"><p><span data-count="20">20</span>+</p><div class="meter"><i></i></div><span>Monthly events</span></div>
             <div class="metric"><p>$<span data-count="100">100</span>k+</p><div class="meter"><i></i></div><span>Monthly proposals and invoices managed</span></div>
+          </div>
+        </article>
+<article class="experience-spread reverse reveal">
+          <div class="experience-copy">
+            <p class="section-label">NOV 2023 — JAN 2025</p><h3>Dolphin Property Management</h3><p class="project-role">Leasing Specialist</p>
+            <ul><li>Managed applicant files while maintaining data integrity, confidentiality and regulatory compliance.</li><li>Reviewed income verification, identification, eligibility records and certification documents.</li><li>Supported leasing and certification operations across two residential properties.</li><li>Coordinated appointments, collected documents, checked records for inconsistencies and conducted quality-control reviews.</li></ul>
+          </div>
+          <div class="metrics">
+            <div class="metric"><p><span data-count="50">50</span>+</p><div class="meter"><i></i></div><span>Applicant files managed weekly</span></div>
+            <div class="metric"><p><span data-count="200">200</span>+</p><div class="meter"><i></i></div><span>Documents reviewed monthly</span></div>
+            <div class="metric"><p><span data-count="100">100</span>+</p><div class="meter"><i></i></div><span>Digital applicant records maintained</span></div>
           </div>
         </article>
       </div>
@@ -140,20 +175,20 @@
             <canvas class="art-canvas" data-art="constellation" aria-hidden="true"></canvas>
             <div class="skill-core" aria-hidden="true">AM<span>.</span></div>
             <button type="button" class="skill-node s1 active" data-skill="programming" aria-pressed="true">Programming</button>
-            <button type="button" class="skill-node s2" data-skill="crypto" aria-pressed="false">Cryptography</button>
-            <button type="button" class="skill-node s3" data-skill="security" aria-pressed="false">Security</button>
+            <button type="button" class="skill-node s2" data-skill="crypto" aria-pressed="false">Cybersecurity</button>
+            <button type="button" class="skill-node s3" data-skill="security" aria-pressed="false">Operating systems</button>
             <button type="button" class="skill-node s4" data-skill="tools" aria-pressed="false">Tools</button>
             <button type="button" class="skill-node s5" data-skill="professional" aria-pressed="false">Professional</button>
-            <button type="button" class="skill-node s6" data-skill="languages" aria-pressed="false">Languages</button>
+            <button type="button" class="skill-node s6" data-skill="languages" aria-pressed="false">Computer science</button>
           </div>
           <div class="skill-info" aria-live="polite">
             <p class="section-label">SELECTED CATEGORY</p>
-            <h3 id="skill-title">Programming</h3>
-            <ul id="skill-items"><li>Java</li><li>C++</li></ul>
+            <h3 id="skill-title">Programming &amp; Web Development</h3>
+            <ul id="skill-items"><li>Python</li><li>Java</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
             <div class="skill-lines" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
         </div>
-        <noscript><div class="static-skills"><strong>Cryptography:</strong> Encryption and Decryption, AES, DES, LFSR<br><strong>Security:</strong> Information Security, Data Confidentiality, Data Integrity, Access Control<br><strong>Tools:</strong> Git/GitHub, Excel, Windows, macOS<br><strong>Professional:</strong> Problem Solving, Leadership, Compliance, Documentation<br><strong>Languages:</strong> English, Arabic</div></noscript>
+        <noscript><div class="static-skills"><strong>Cybersecurity:</strong> Cryptography, Network Security Fundamentals, Phishing Detection, Security Principles<br><strong>Operating Systems:</strong> Linux, Windows, macOS<br><strong>Technical Tools:</strong> Git, GitHub, Visual Studio Code, Microsoft Office, Excel<br><strong>Computer Science:</strong> Data Structures, Algorithms, Object-Oriented Programming<br><strong>Professional Skills:</strong> Problem-Solving, Analytical Thinking, Leadership, Teamwork, Compliance, Technical Documentation</div></noscript>
       </div>
     </section>
 
@@ -164,11 +199,11 @@
         <div class="education-grid">
           <article class="education-card reveal">
             <div class="degree-art"><canvas class="art-canvas" data-art="orbit" aria-hidden="true"></canvas><span>AS</span></div>
-            <div class="education-copy"><p class="section-label">ASSOCIATE OF SCIENCE</p><h3>LaGuardia Community College</h3><p>Computer Science<br>Minor: Machine Learning</p></div>
+            <div class="education-copy"><p class="section-label">ASSOCIATE OF SCIENCE / 2024–2026</p><h3>LaGuardia Community College</h3><p>Computer Science<br>Minor: Machine Learning</p></div>
           </article>
           <article class="education-card reveal">
             <div class="degree-art"><canvas class="art-canvas" data-art="orbit" aria-hidden="true"></canvas><span>BS</span></div>
-            <div class="education-copy"><p class="section-label">BACHELOR OF SCIENCE</p><h3>John Jay College of Criminal Justice</h3><p>Computer Science and Information Security<br>Minor: Data Science</p></div>
+            <div class="education-copy"><p class="section-label">BACHELOR OF SCIENCE / 2026–FALL 2028</p><h3>John Jay College of Criminal Justice</h3><p>Computer Science and Information Security</p></div>
           </article>
         </div>
       </div>
@@ -189,3 +224,6 @@
   <footer class="footer"><div class="wrap"><span>© <span id="year">2026</span> Adham Mousa</span><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
+
+
+
