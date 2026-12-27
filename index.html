@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Adham Mousa — Computer Science and Information Security student in NYC. Explore my technical projects, cybersecurity skills and experience.">
+  <meta name="description" content="Adham Mousa – Computer Science and Information Security student in NYC. Explore my technical projects, cybersecurity skills and experience.">
   <meta name="theme-color" content="#0b0e0d">
-  <title>Adham Mousa — Computer Science &amp; Information Security</title>
+  <title>Adham Mousa – Computer Science &amp; Information Security</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -71,9 +71,47 @@
       <div class="wrap">
         <div class="section-heading reveal">
           <p class="section-label">PROJECTS / INDEPENDENT EXPERIENCE</p>
-          <h2 id="projects-title">From idea<br>to <em>infrastructure.</em></h2>
-          <p>Website development and IT administration.</p>
+          <h2 id="projects-title">From code<br>to <em>real systems.</em></h2>
+          <p>Cybersecurity, software development and IT administration.</p>
         </div>
+        <!-- Security Log Dashboard: cybersecurity portfolio project. -->
+        <div style="margin-bottom:clamp(70px,9vw,125px)">
+          <article class="project-spread reveal" aria-labelledby="security-dashboard-title">
+            <div class="project-visual" aria-label="Illustration of the security dashboard using its synthetic demonstration data">
+              <canvas class="art-canvas" data-art="network" aria-hidden="true"></canvas>
+              <div class="terminal-window">
+                <div class="terminal-header"><span><i></i><i></i><i></i></span><span>SSH AUTHENTICATION / DASHBOARD</span></div>
+                <div class="terminal-content">
+                  <div class="terminal-prompt"><span>&gt;</span> Synthetic demonstration data</div>
+                  <div class="terminal-output">SECURITY ALERTS</div>
+                  <div class="level-number"><strong>3</strong><span>ALERTS FLAGGED</span><span class="level-cursor" aria-hidden="true"></span></div>
+                  <div class="terminal-output">38 LOGIN EVENTS / 19 FAILED LOGINS</div>
+                  <div class="bandit-trail"><span>5 source IPs</span><span class="current-level">1 High</span><span>2 Medium</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p class="section-label">CYBERSECURITY PROJECT / 2026</p>
+              <h3 id="security-dashboard-title">Security Log Dashboard</h3>
+              <p class="project-role">Python | SSH Log Analysis &amp; Detection</p>
+              <p>I built a Python and Streamlit dashboard to analyze SSH authentication logs, identify suspicious login patterns, and visualize security alerts. It supports configurable detection thresholds, synthetic demonstration logs, and CSV reporting for further investigation.</p>
+              <div class="button-row">
+                <a class="button lime" href="https://security-log-dashboard-4bmlypyd5k3bmlequjbpr3.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                <a class="button ghost" href="https://github.com/itzadham/security-log-dashboard" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <div class="project-detail reveal">
+            <h3>How the dashboard works.</h3>
+            <div class="detail-grid">
+              <article class="detail-card"><div class="mini-art diagram-domain" aria-hidden="true"><i></i><i></i><i></i></div><h4>Log parsing</h4><p>Extracts authentication events, timestamps, usernames and source IP addresses from supported OpenSSH password logs.</p></article>
+              <article class="detail-card"><div class="mini-art diagram-booking" aria-hidden="true"><i></i><i></i><i></i></div><h4>Rule-based detection</h4><p>Flags repeated failed logins and successful logins following repeated failures using an adjustable threshold and time window.</p></article>
+              <article class="detail-card"><div class="mini-art diagram-search" aria-hidden="true"><i></i><i></i><i></i></div><h4>Visualization &amp; reporting</h4><p>Displays authentication activity, source IPs and alert severity, with CSV export for investigation. Unit tests cover the analyzer.</p></article>
+            </div>
+            <p class="lab-note" style="margin-top:18px;color:#b1c0ae;font-size:13px">Portfolio demonstration using synthetic logs. Alerts are indicators for investigation, not proof of compromise.</p>
+          </div>
+        </div>
+
         <article class="project-spread reveal">
           <div class="project-visual">
             <canvas class="art-canvas" data-art="network" aria-hidden="true"></canvas>
@@ -143,7 +181,7 @@
         <div class="section-heading reveal"><p class="section-label">PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">The work<br><em>behind the skills.</em></h2></div>
         <article class="experience-spread reveal">
           <div class="experience-copy">
-            <p class="section-label">FEB 2025 — PRESENT</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
+            <p class="section-label">FEB 2025 – PRESENT</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
             <ul><li>Led a team across simultaneous monthly events and managed client accounts and inquiries.</li><li>Oversaw proposals, invoices, follow-ups and event coordination.</li><li>Supported website SEO, social media, content strategy and digital lead generation.</li><li>Coordinated staff scheduling, client service and event execution.</li></ul>
           </div>
           <div class="metrics">
@@ -154,7 +192,7 @@
         </article>
 <article class="experience-spread reverse reveal">
           <div class="experience-copy">
-            <p class="section-label">NOV 2023 — JAN 2025</p><h3>Dolphin Property Management</h3><p class="project-role">Leasing Specialist</p>
+            <p class="section-label">NOV 2023 – JAN 2025</p><h3>Dolphin Property Management</h3><p class="project-role">Leasing Specialist</p>
             <ul><li>Managed applicant files while maintaining data integrity, confidentiality and regulatory compliance.</li><li>Reviewed income verification, identification, eligibility records and certification documents.</li><li>Supported leasing and certification operations across two residential properties.</li><li>Coordinated appointments, collected documents, checked records for inconsistencies and conducted quality-control reviews.</li></ul>
           </div>
           <div class="metrics">
@@ -224,6 +262,4 @@
   <footer class="footer"><div class="wrap"><span>© <span id="year">2026</span> Adham Mousa</span><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
-
-
 
