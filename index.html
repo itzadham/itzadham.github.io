@@ -8,6 +8,65 @@
   <title>Adham Mousa – Computer Science &amp; Information Security</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <style>
+    /* Skill network: rotating nodes, with upright labels and a static mobile layout. */
+    .skill-map.orbit-ready { --orbit-rx: 150px; --orbit-ry: 160px; }
+    .orbit-ready:not(.orbit-compact) .skill-node {
+      top: 50%; left: 50%; right: auto; bottom: auto;
+      white-space: nowrap;
+      transform: translate(-50%, -50%) translate3d(var(--node-x, 0px), var(--node-y, 0px), 0);
+      transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
+      will-change: transform;
+    }
+    .orbit-ready .skill-node:hover, .orbit-ready .skill-node:focus-visible {
+      border-color: var(--lime); box-shadow: 0 0 22px #d7fa5345; z-index: 5;
+    }
+    .orbit-ready:not(.orbit-compact)::before {
+      content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
+      width: calc(var(--orbit-rx) + var(--orbit-rx));
+      height: calc(var(--orbit-ry) + var(--orbit-ry));
+      transform: translate(-50%, -50%);
+      border: 1px solid #d7fa5338; border-radius: 50%; pointer-events: none;
+      box-shadow: 0 0 36px #d7fa5309, inset 0 0 28px #d7fa5308;
+    }
+    .orbit-ready .skill-core {
+      position: relative; z-index: 1; animation: orbit-core-pulse 4s ease-in-out infinite;
+    }
+    .orbit-ready .skill-core .core-label {
+      position: static; color: var(--paper); transform: rotate(-45deg);
+    }
+    .orbit-ready .core-label .core-dot {
+      position: static; color: var(--lime);
+    }
+    @keyframes orbit-core-pulse {
+      0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 28px #d7fa5322; }
+      50% { transform: rotate(45deg) scale(1.07); box-shadow: 0 0 50px #d7fa5350; }
+    }
+    .skill-orbit-toggle {
+      display: none; position: absolute; z-index: 6; left: 50%; bottom: 12px;
+      transform: translateX(-50%); align-items: center; gap: 7px;
+      padding: 7px 12px; border: 1px solid #50634b; border-radius: 2px;
+      background: #101a12; color: #b8cbb1; font: 500 10px/1.5 var(--mono);
+      white-space: nowrap;
+    }
+    .orbit-ready:not(.orbit-compact) .skill-orbit-toggle { display: inline-flex; }
+    .skill-orbit-toggle:hover, .skill-orbit-toggle:focus-visible { color: var(--lime); border-color: var(--lime); }
+    .skill-map.orbit-compact {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 110px repeat(3, auto);
+      place-items: stretch; align-content: center; min-height: 365px; gap: 12px; padding: 24px 14px;
+    }
+    .orbit-compact .skill-core { grid-column: 1 / -1; place-self: center; }
+    .orbit-compact .skill-node {
+      position: relative; top: auto; left: auto; right: auto; bottom: auto;
+      transform: none; white-space: normal; line-height: 1.35;
+      min-width: 0; min-height: 44px; padding: 10px 5px; text-align: center;
+    }
+    .orbit-compact .art-canvas { opacity: .23; }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ready .skill-core { animation: none!important; }
+      .orbit-ready .skill-orbit-toggle { display: none!important; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -249,13 +308,14 @@
         <div class="skills-grid reveal">
           <div class="skill-map">
             <canvas class="art-canvas" data-art="constellation" aria-hidden="true"></canvas>
-            <div class="skill-core" aria-hidden="true">AM<span>.</span></div>
+            <div class="skill-core" aria-hidden="true"><span class="core-label">AM<span class="core-dot">.</span></span></div>
             <button type="button" class="skill-node s1 active" data-skill="programming" aria-pressed="true">Programming</button>
             <button type="button" class="skill-node s2" data-skill="crypto" aria-pressed="false">Cybersecurity</button>
             <button type="button" class="skill-node s3" data-skill="security" aria-pressed="false">Operating systems</button>
             <button type="button" class="skill-node s4" data-skill="tools" aria-pressed="false">Tools</button>
             <button type="button" class="skill-node s5" data-skill="professional" aria-pressed="false">Professional</button>
             <button type="button" class="skill-node s6" data-skill="languages" aria-pressed="false">Computer science</button>
+            <button type="button" class="skill-orbit-toggle" aria-pressed="false"><span aria-hidden="true" class="orbit-toggle-icon">Ⅱ</span><span class="orbit-toggle-label">Pause rotation</span></button>
           </div>
           <div class="skill-info" aria-live="polite">
             <p class="section-label">SELECTED CATEGORY</p>
@@ -298,6 +358,93 @@
     </section>
   </main>
   <footer class="footer"><div class="wrap"><span>© <span id="year">2026</span> Adham Mousa</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+(() => {
+  'use strict';
+  const map = document.querySelector('.skill-map');
+  if (!map) return;
+  const nodes = [...map.querySelectorAll('.skill-node')];
+  const toggle = map.querySelector('.skill-orbit-toggle');
+  if (nodes.length !== 6 || !toggle) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverable = matchMedia('(hover: hover)');
+  let angle = -Math.PI / 2, rx = 0, ry = 0, frame = 0, previous = 0;
+  let visible = !('IntersectionObserver' in window), hovered = false, manuallyPaused = false;
+  let compact = false;
+  const angularSpeed = Math.PI * 2 / 48; // one orbit every 48 seconds
+  map.classList.add('orbit-ready');
+
+  function render() {
+    if (compact) return;
+    nodes.forEach((node, i) => {
+      const a = angle + i * Math.PI * 2 / nodes.length;
+      node.style.setProperty('--node-x', (Math.cos(a) * rx).toFixed(2) + 'px');
+      node.style.setProperty('--node-y', (Math.sin(a) * ry).toFixed(2) + 'px');
+    });
+  }
+
+  function measure() {
+    const nextCompact = map.clientWidth < 530;
+    compact = nextCompact;
+    map.classList.toggle('orbit-compact', compact);
+    if (!compact) {
+      const halfWidth = Math.max(...nodes.map(n => n.offsetWidth)) / 2;
+      const halfHeight = Math.max(...nodes.map(n => n.offsetHeight)) / 2;
+      rx = Math.max(0, map.clientWidth / 2 - halfWidth - 23);
+      ry = Math.max(0, map.clientHeight / 2 - halfHeight - 55);
+      map.style.setProperty('--orbit-rx', rx + 'px');
+      map.style.setProperty('--orbit-ry', ry + 'px');
+      render();
+    }
+    sync();
+  }
+
+  function canMove() {
+    return visible && !document.hidden && !compact && !reduced.matches &&
+      !manuallyPaused && !hovered && !map.querySelector('.skill-node:focus-visible');
+  }
+  function tick(now) {
+    frame = 0;
+    if (!canMove()) { previous = 0; return; }
+    if (previous) angle = (angle + Math.min((now - previous) / 1000, .05) * angularSpeed) % (Math.PI * 2);
+    previous = now;
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    if (canMove()) {
+      if (!frame) { previous = 0; frame = requestAnimationFrame(tick); }
+    } else if (frame) {
+      cancelAnimationFrame(frame); frame = 0; previous = 0;
+    }
+  }
+  toggle.addEventListener('click', () => {
+    manuallyPaused = !manuallyPaused;
+    toggle.setAttribute('aria-pressed', String(manuallyPaused));
+    toggle.querySelector('.orbit-toggle-icon').textContent = manuallyPaused ? '▶' : 'Ⅱ';
+    toggle.querySelector('.orbit-toggle-label').textContent = manuallyPaused ? 'Resume rotation' : 'Pause rotation';
+    sync();
+  });
+  map.addEventListener('pointerenter', () => { hovered = hoverable.matches; sync(); });
+  map.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  map.addEventListener('focusin', sync);
+  map.addEventListener('focusout', () => requestAnimationFrame(sync));
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener?.('change', () => {
+    if (reduced.matches) { angle = -Math.PI / 2; render(); }
+    sync();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting; sync();
+    }, {threshold: .05}).observe(map);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(map);
+  else window.addEventListener('resize', measure, {passive: true});
+  document.fonts?.ready.then(measure);
+  measure();
+})();
+  </script>
 </body>
 </html>
 
