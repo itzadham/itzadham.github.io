@@ -74,6 +74,44 @@
           <h2 id="projects-title">From code<br>to <em>real systems.</em></h2>
           <p>Cybersecurity, software development and IT administration.</p>
         </div>
+        <!-- ExtensionGuard: browser security auditing project. -->
+        <div style="margin-bottom:clamp(70px,9vw,125px)">
+          <article class="project-spread reveal" aria-labelledby="extension-guard-title">
+            <div class="project-visual" aria-label="Illustration of the ExtensionGuard analysis workflow">
+              <canvas class="art-canvas" data-art="network" aria-hidden="true"></canvas>
+              <div class="terminal-window">
+                <div class="terminal-header"><span><i></i><i></i><i></i></span><span>EXTENSIONGUARD / SECURITY AUDIT</span></div>
+                <div class="terminal-content">
+                  <div class="terminal-prompt"><span>&gt;</span> manifest.json + JavaScript files</div>
+                  <div class="terminal-output">PERMISSION &amp; CODE ANALYSIS</div>
+                  <div class="level-number"><strong>SCAN</strong><span class="level-cursor" aria-hidden="true"></span></div>
+                  <div class="terminal-output">REVIEW PRIORITY</div>
+                  <div class="bandit-trail"><span class="current-level">High</span><span>Medium</span><span>Low</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p class="section-label">CYBERSECURITY PROJECT / 2026</p>
+              <h3 id="extension-guard-title">ExtensionGuard</h3>
+              <p class="project-role">JavaScript | Browser Security &amp; Static Analysis</p>
+              <p>I built a browser-based security auditing tool that analyzes Chrome extension permissions and scans JavaScript files for potentially risky code patterns. It prioritizes findings for review and generates downloadable reports, with analysis performed locally in the browser.</p>
+              <div class="button-row">
+                <a class="button lime" href="https://itzadham.github.io/extension-guard/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                <a class="button ghost" href="https://github.com/itzadham/extension-guard" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <div class="project-detail reveal">
+            <h3>How ExtensionGuard works.</h3>
+            <div class="detail-grid">
+              <article class="detail-card"><div class="mini-art diagram-domain" aria-hidden="true"><i></i><i></i><i></i></div><h4>Permission analysis</h4><p>Analyzes Chrome extension manifest files and assigns high, medium or low review priorities to permissions.</p></article>
+              <article class="detail-card"><div class="mini-art diagram-search" aria-hidden="true"><i></i><i></i><i></i></div><h4>Static code scanning</h4><p>Checks JavaScript files for patterns such as eval(), fetch() and document.cookie, identifying the relevant file and line number.</p></article>
+              <article class="detail-card"><div class="mini-art diagram-booking" aria-hidden="true"><i></i><i></i><i></i></div><h4>Security reporting</h4><p>Exports permission findings, code findings or a combined report for further security review.</p></article>
+            </div>
+            <p class="lab-note" style="margin-top:18px;color:#b1c0ae;font-size:13px">Built with HTML, CSS, JavaScript and JSON. Rule-based findings identify areas for review, not proof of malicious behavior.</p>
+          </div>
+        </div>
+
         <!-- Security Log Dashboard: cybersecurity portfolio project. -->
         <div style="margin-bottom:clamp(70px,9vw,125px)">
           <article class="project-spread reveal" aria-labelledby="security-dashboard-title">
