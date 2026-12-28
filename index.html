@@ -17,7 +17,7 @@
       <a class="brand" href="#home" aria-label="Adham Mousa home">am<span>.</span></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Work</a><a href="#labs">Labs</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
+        <a href="#about">About</a><a href="#experience">Work</a><a href="#projects">Projects</a><a href="#labs">Self-Learning</a><a href="#skills">Skills</a><a href="#education">Education</a>
       </nav>
       <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
@@ -32,7 +32,7 @@
           <h1 id="main-title">Adham<br><span>Mousa<span class="period">.</span></span></h1>
           <p class="hero-intro">Cybersecurity &amp;<br>Information Security</p>
           <p class="hero-summary">Computer Science student at John Jay College of Criminal Justice.</p>
-          <div class="button-row"><a class="button lime" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="button ghost" href="resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
+          <div class="button-row"><a class="button lime" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a><a class="button ghost" href="resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="hero-visual">
           <canvas class="art-canvas sphere" data-art="sphere" aria-hidden="true"></canvas>
@@ -66,11 +66,40 @@
       </div>
     </section>
 
+    <!-- Scene 4: real resume metrics animate once when revealed. -->
+    <section id="experience" class="scene light experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading reveal"><p class="section-label">WORK EXPERIENCE</p><h2 id="experience-title">The work<br><em>behind the skills.</em></h2></div>
+        <article class="experience-spread reveal">
+          <div class="experience-copy">
+            <p class="section-label">FEB 2025 – PRESENT</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
+            <ul><li>Led a team across simultaneous monthly events and managed client accounts and inquiries.</li><li>Oversaw proposals, invoices, follow-ups and event coordination.</li><li>Supported website SEO, social media, content strategy and digital lead generation.</li><li>Coordinated staff scheduling, client service and event execution.</li></ul>
+          </div>
+          <div class="metrics">
+            <div class="metric"><p><span data-count="9">9</span></p><div class="meter"><i></i></div><span>Team members led</span></div>
+            <div class="metric"><p><span data-count="20">20</span>+</p><div class="meter"><i></i></div><span>Monthly events</span></div>
+            <div class="metric"><p>$<span data-count="100">100</span>k+</p><div class="meter"><i></i></div><span>Monthly proposals and invoices managed</span></div>
+          </div>
+        </article>
+<article class="experience-spread reverse reveal">
+          <div class="experience-copy">
+            <p class="section-label">NOV 2023 – JAN 2025</p><h3>Dolphin Property Management</h3><p class="project-role">Leasing Specialist</p>
+            <ul><li>Managed applicant files while maintaining data integrity, confidentiality and regulatory compliance.</li><li>Reviewed income verification, identification, eligibility records and certification documents.</li><li>Supported leasing and certification operations across two residential properties.</li><li>Coordinated appointments, collected documents, checked records for inconsistencies and conducted quality-control reviews.</li></ul>
+          </div>
+          <div class="metrics">
+            <div class="metric"><p><span data-count="50">50</span>+</p><div class="meter"><i></i></div><span>Applicant files managed weekly</span></div>
+            <div class="metric"><p><span data-count="200">200</span>+</p><div class="meter"><i></i></div><span>Documents reviewed monthly</span></div>
+            <div class="metric"><p><span data-count="100">100</span>+</p><div class="meter"><i></i></div><span>Digital applicant records maintained</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Scene 3: an editorial introduction to the technical project. -->
     <section id="projects" class="scene project-section dark" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="section-label">PROJECTS / INDEPENDENT EXPERIENCE</p>
+          <p class="section-label">PROJECTS / INDEPENDENT DEVELOPMENT</p>
           <h2 id="projects-title">From code<br>to <em>real systems.</em></h2>
           <p>Cybersecurity, software development and IT administration.</p>
         </div>
@@ -182,7 +211,7 @@
     <section id="labs" class="scene lab-section dark" aria-labelledby="labs-title">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="section-label">HANDS-ON CYBERSECURITY LEARNING</p>
+          <p class="section-label">SELF-LEARNING / CYBERSECURITY</p>
           <h2 id="labs-title">Learning by<br><em>doing.</em></h2>
           <p>Building practical Linux and cybersecurity foundations through guided challenges.</p>
         </div>
@@ -208,35 +237,6 @@
             <div class="lab-tags"><span>Linux CLI</span><span>SSH</span><span>File permissions</span><span>Text processing</span><span>Networking</span></div>
             <a class="button lime" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">About Bandit <span aria-hidden="true">↗</span></a>
             <p class="lab-note">Independent learning in progress. Challenge credentials and solutions are not published.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Scene 4: real resume metrics animate once when revealed. -->
-    <section id="experience" class="scene light experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-heading reveal"><p class="section-label">PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">The work<br><em>behind the skills.</em></h2></div>
-        <article class="experience-spread reveal">
-          <div class="experience-copy">
-            <p class="section-label">FEB 2025 – PRESENT</p><h3>Susan’s Kitchen Catering &amp; Events</h3><p class="project-role">Catering Sales Manager</p>
-            <ul><li>Led a team across simultaneous monthly events and managed client accounts and inquiries.</li><li>Oversaw proposals, invoices, follow-ups and event coordination.</li><li>Supported website SEO, social media, content strategy and digital lead generation.</li><li>Coordinated staff scheduling, client service and event execution.</li></ul>
-          </div>
-          <div class="metrics">
-            <div class="metric"><p><span data-count="9">9</span></p><div class="meter"><i></i></div><span>Team members led</span></div>
-            <div class="metric"><p><span data-count="20">20</span>+</p><div class="meter"><i></i></div><span>Monthly events</span></div>
-            <div class="metric"><p>$<span data-count="100">100</span>k+</p><div class="meter"><i></i></div><span>Monthly proposals and invoices managed</span></div>
-          </div>
-        </article>
-<article class="experience-spread reverse reveal">
-          <div class="experience-copy">
-            <p class="section-label">NOV 2023 – JAN 2025</p><h3>Dolphin Property Management</h3><p class="project-role">Leasing Specialist</p>
-            <ul><li>Managed applicant files while maintaining data integrity, confidentiality and regulatory compliance.</li><li>Reviewed income verification, identification, eligibility records and certification documents.</li><li>Supported leasing and certification operations across two residential properties.</li><li>Coordinated appointments, collected documents, checked records for inconsistencies and conducted quality-control reviews.</li></ul>
-          </div>
-          <div class="metrics">
-            <div class="metric"><p><span data-count="50">50</span>+</p><div class="meter"><i></i></div><span>Applicant files managed weekly</span></div>
-            <div class="metric"><p><span data-count="200">200</span>+</p><div class="meter"><i></i></div><span>Documents reviewed monthly</span></div>
-            <div class="metric"><p><span data-count="100">100</span>+</p><div class="meter"><i></i></div><span>Digital applicant records maintained</span></div>
           </div>
         </article>
       </div>
